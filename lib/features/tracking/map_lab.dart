@@ -123,7 +123,8 @@ class _DarStreetMapState extends State<DarStreetMap> {
             TileLayer(
               key: ValueKey(_revision),
               urlTemplate:
-                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+              subdomains: const ['a', 'b', 'c'],
               userAgentPackageName: 'com.detechx.detechx',
               maxNativeZoom: 18,
               errorTileCallback: (_, _, _) {
@@ -214,14 +215,12 @@ class _DarStreetMapState extends State<DarStreetMap> {
             borderRadius: BorderRadius.circular(6),
             child: InkWell(
               onTap: () => launchUrl(
-                Uri.https('www.arcgis.com', '/home/item.html', {
-                  'id': '6e03e8c26aad4b9c92a87c1063ddb0e3',
-                }),
+                Uri.https('www.openstreetmap.org', '/copyright'),
               ),
               child: const Padding(
                 padding: EdgeInsets.all(5),
                 child: Text(
-                  'Basemap © Esri & contributors',
+                  '© OpenStreetMap contributors',
                   style: TextStyle(fontSize: 10, color: AppColors.inkPrimary),
                 ),
               ),

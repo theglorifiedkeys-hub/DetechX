@@ -102,6 +102,32 @@ class _HomeScreenState extends State<HomeScreen> {
       title: Text('Region and currency'),
       subtitle: Text('Dar es Salaam, Tanzania · TZS'),
     ),
+    ListenableBuilder(
+      listenable: _settings,
+      builder: (_, _) => ListTile(
+        title: const Text('Language'),
+        subtitle: Text(_settings.isSwahili ? 'Swahili' : 'English'),
+        trailing: const Icon(LucideIcons.chevronRight),
+        onTap: () => showPanel<void>(context, 'Chagua Lugha / Select Language', [
+          ListTile(
+            title: const Text('English (Default)'),
+            trailing: !_settings.isSwahili ? const Icon(LucideIcons.check) : null,
+            onTap: () {
+              _save(() => _settings.saveLanguage('en'));
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            title: const Text('Swahili'),
+            trailing: _settings.isSwahili ? const Icon(LucideIcons.check) : null,
+            onTap: () {
+              _save(() => _settings.saveLanguage('sw'));
+              Navigator.pop(context);
+            },
+          ),
+        ]),
+      ),
+    ),
     const ListTile(
       title: Text('About this build'),
       subtitle: Text(

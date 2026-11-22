@@ -36,4 +36,9 @@ class AppPreferences extends ChangeNotifier {
     reduceMotion = value;
     notifyListeners();
   }
+
+  Future<void> saveLanguage(String code) async {
+    await _storage.setString('language', code);
+    notifyListeners();
+  }
 }
